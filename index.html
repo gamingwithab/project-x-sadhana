@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project X | Ancient India in conversation</title>
+    <meta
+      name="description"
+      content="Explore our epics, understand the mantras you grew up with and build a daily practice. Talk with Tara in Hindi, English or Hinglish."
+    />
+    <meta
+      property="og:title"
+      content="Project X | Ancient India in conversation"
+    />
+    <meta
+      property="og:description"
+      content="Explore our epics, understand the mantras you grew up with and build a daily practice. Talk with Tara in Hindi, English or Hinglish."
+    />
+    <meta
+      property="og:image"
+      content="https://project-x-sadhana.officialgamingwithab.workers.dev/assets/garden.jpg"
+    />
+    <link rel="icon" href="assets/lotus.svg" />
+    <script>
+      // Keep the exact release version even when an edge misses a new asset.
+      // Replacing a failed module element is necessary to start a fresh fetch.
+      (() => {
+        const failures = new Set();
+        function showRecovery() {
+          const bar = document.getElementById("startupRecovery");
+          if (!bar || !failures.size) return;
+          bar.hidden = false;
+          bar.querySelector("button").onclick = () => location.reload();
+        }
+        document.addEventListener("DOMContentLoaded", showRecovery, {once:true});
+        document.addEventListener("error", event => {
+          const asset = event.target;
+          if (asset.id !== "projectStyle" && asset.id !== "projectEntry") return;
+          if (asset.dataset.retried) {
+            failures.add(asset.id);
+            showRecovery();
+            return;
+          }
+          const module = asset.id === "projectEntry";
+          const url = new URL(module ? asset.src : asset.href);
+          url.searchParams.set("retry", "1");
+          if (!module) {
+            asset.dataset.retried = "true";
+            asset.href = url.href;
+            return;
+          }
+          const retry = document.createElement("script");
+          retry.type = "module";
+          retry.id = asset.id;
+          retry.dataset.retried = "true";
+          retry.src = url.href;
+          setTimeout(() => asset.replaceWith(retry), 700);
+        }, true);
+      })();
+    </script>
+    <link id="projectStyle" rel="stylesheet" fetchpriority="high" href="style.css?v=b0f7100126e2" />
+    <link
+      rel="preload"
+      href="assets/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/lora400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="lessons.json" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="data.json" as="fetch" crossorigin fetchpriority="low" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+            <header id="desk">
+          <a class="brand" href="#today"
+            ><svg class="mark" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M20 3Q7 17 20 31Q33 17 20 3M2 12Q3 29 17 31Q10 24 11 17ZM38 12Q37 29 23 31Q30 24 29 17ZM2 26Q20 41 38 26Q20 48 2 26"/></svg>Project X</a
+          >
+          <nav id="links">
+            <a href="#today">Home</a><a href="#summit">Tara</a><a href="#explore">Library</a>
+            <a href="#learn">Learn</a>
+            <a href="#practice">Practise</a>
+            <a href="#tara">Stories</a>
+            <a href="#library">Listen</a>
+          </nav>
+          <div class="right">
+            <button id="identity">Sign in</button><button id="myShelf" aria-label="Saved readings"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg><span>Saved</span></button>
+            <button
+              class="sound"
+              aria-label="Turn on ambient music"
+              title="Ambient music"
+              data-music
+            >
+              <i data-i="VolumeX"></i></button
+            ><button
+              class="mobile"
+              aria-label="Menu"
+              aria-expanded="false"
+              id="menu"
+            >
+              <i data-i="Menu"></i>
+            </button>
+          </div>
+        </header>
+    <dialog id="arrival" aria-labelledby="entryTitle">
+      <div class="entrySpread">
+        <div class="arrivalArt"><img src="assets/garden.jpg" alt=""><span>Project X</span></div>
+        <div class="entrySide">
+          <button id="leaveEntry" aria-label="Close"><i data-i="X"></i></button>
+          <form id="entryForm"></form>
+          <p id="entryNote" role="status"></p>
+        </div>
+      </div>
+    </dialog>
+    <main id="main">
+      <section id="home">
+        <div id="exhibition" class="landingOnly">
+  <div class="gallery" aria-label="Indian paintings" role="region">
+    <img id="canvasArt" src="assets/garden.jpg" fetchpriority="high" alt="Radha and her friend in a flowering grove, with Krishna playing the flute">
+  </div>
+  <div class="folio mast">
+    <a href="#home" class="signature" aria-label="Project X home">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.45">
+      <path transform="rotate(0 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(30 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(60 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(90 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(120 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(150 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(180 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(210 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(240 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(270 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(300 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/><path transform="rotate(330 26 26)" d="M26 2Q39 15 26 23Q13 15 26 2Z"/></g><circle cx="26" cy="26" r="3.5" fill="currentColor"/></svg>
+      Project X
+    </a>
+    <nav id="museumNav" aria-label="Discover"><a href="#explore">Library</a><a href="#voices">Our epics</a><a href="#reply">Teachings</a><a href="#learn">Learning paths</a><a href="#practice">Meditate</a></nav>
+    <div class="mastTools"><button id="collection" aria-label="Saved readings"><i data-i="Bookmark"></i></button><a href="#today" aria-label="Open app"><span><span class="verb">Open </span>app</span> <i data-i="ArrowUpRight"></i></a><button id="menuGallery" aria-expanded="false" aria-label="Menu" aria-controls="museumNav"><i data-i="Menu"></i></button></div>
+  </div>
+  <div class="folio overture">
+    <h1>Ancient India.<br>In conversation.</h1>
+    <p>You know the words of a mantra. What are you asking for when you say it? Explore our epics and sacred texts with Tara, your AI guide.</p>
+    <div class="firstActions"><button id="ownQuestion"><svg viewBox="0 0 28 24" width="24" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M3 10v4m5-9v14M14 2v20M20 6v12m5-9v6"/></svg>Talk with Tara</button><a href="#reply">Explore a question <i data-i="ArrowRight"></i></a></div>
+    <small>Speak or type in Hindi, English or Hinglish</small>
+  </div>
+  <div class="folio curator">
+    <button id="artInfo" aria-label="About this painting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg><span>Gita Govinda, c. 1820–25</span></button>
+    <button id="cycleArt" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 4v16l14-8Z"/></svg></button>
+    <button id="previousArt" aria-label="Previous painting"><i data-i="ArrowLeft"></i></button><button id="nextArt" aria-label="Next painting"><i data-i="ArrowRight"></i></button>
+  </div>
+</div>
+      <div id="welcome">
+        <section id="returnPractice" hidden class="wrap" aria-label="Saved practice">
+          <small>Your practice on this device</small>
+          <p id="myAction"></p>
+          <div><button id="again">Revisit the teaching</button><button id="tried">Reflect with Tara</button><button id="removeAction">Remove</button></div>
+        </section>
+        <section id="cinema" aria-labelledby="showTitle">
+  <div class="folio">
+    <h2 id="showTitle">What would you ask <em>Tara?</em></h2>
+    <div class="reelChoices" role="group" aria-label="Example conversations with Tara">
+      <button aria-pressed="true">A hard call</button>
+      <button aria-pressed="false">Story time</button>
+      <button aria-pressed="false">A familiar prayer</button>
+    </div>
+    <div class="reel">
+      <div id="reelArt" aria-hidden="true">
+        <img src="assets/braj.jpg" alt="" loading="lazy">
+        <img src="assets/forest.jpg" alt="" loading="lazy">
+        <img src="assets/storm.jpg" alt="" loading="lazy">
+      </div>
+      <div class="sceneBar"><small>Example conversation</small><button type="button" id="filmPlay"></button></div>
+      <div id="performance"></div><div id="filmCredit"></div>
+      <div class="nextStep"><button id="filmAction"></button><button id="filmChat">Ask Tara</button></div>
+      <div class="reelProgress" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<section class="folio" id="voices">
+  <div class="spreadTitle"><h2>Inside our <em>epics</em></h2><a href="#library">All recordings</a></div>
+  <div class="epicPair">
+    <article><button id="sampleStory">
+      <span class="binding"><img src="assets/forest.jpg" alt="" loading="lazy" width="658" height="900"></span>
+      <span class="synopsis"><small>Ramayana</small><strong>Valmiki’s first question</strong>
+        <span>Valmiki wants to know if anyone alive can be both powerful and gentle. Narada has a name in mind.</span>
+        <span class="entry"><i data-i="Play"></i> Listen in Hindi <b>21 min</b></span>
+      </span>
+    </button><button class="viewPainting" data-painting="forest" aria-label="View full Ramayana painting and credits"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></article>
+    <article class="lakeStory"><button data-reading="lake">
+      <span class="binding"><img src="assets/maha.jpg" alt="" loading="lazy" width="601" height="900"></span>
+      <span class="synopsis"><small>Mahabharata</small><strong>A voice across the lake</strong>
+        <span>Four brothers lie still at the water’s edge. Yudhishthira can bring one of them back. Whose name will he say?</span>
+        <span class="entry"><i data-i="BookOpen"></i> Read <b>हिन्दी / English</b></span>
+      </span>
+    </button><button class="viewPainting" data-painting="maha" aria-label="View full Mahabharata painting and credits"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button><button id="lakeStart">Make your choice</button></article>
+  </div>
+  <button hidden id="continueAudio"><span class="roundPlay"><i data-i="Play"></i></span>
+    <span class="audioChapter"><span class="audioLocation"></span><strong lang="hi"></strong></span>
+    <span class="audioProgress"><span class="audioClock"></span><progress aria-label="Current scene"></progress></span>
+  </button>
+</section>
+<section id="reply">
+  <div class="folio exchange">
+    <div class="storyCopy">
+      <h2>A thought for <em>today</em></h2>
+      <div class="reflections" role="group" aria-label="Choose a topic"><button aria-pressed="true">Inner life</button><button aria-pressed="false">Relationships</button></div>
+      <div id="questions" aria-label="Choose a question">
+        <button aria-pressed="true">What am I asking for when I say Gayatri?</button>
+        <button aria-pressed="false">I meant to check one message. Where did the last hour go?</button>
+        <button aria-pressed="false">Is a better job worth less time at home?</button>
+        <button aria-pressed="false">The interview is over. Why am I still rehearsing it?</button>
+      </div>
+    </div>
+    <article id="fieldGuide" aria-label="A teaching and a practice">
+      <div aria-live="polite">
+        <div class="leafHead">
+          
+          <div class="verseText"><small id="guideRef"></small>
+            <details id="verseNote"><summary><span id="rootVerse" lang="sa"></span></summary>
+              <div><span lang="sa-Latn" id="guideRoman"></span><span id="guideMeaning"></span></div>
+            </details>
+          </div>
+        </div>
+        <h3 id="guideTitle"></h3>
+        <p id="guideBody"></p>
+        <div class="sourceRow">
+          <button class="textAction" id="guideSource">Read the source</button>
+          <button id="copyTeaching" aria-label="Copy link to this teaching" title="Copy link to this teaching"><i data-i="Share2"></i></button>
+        </div>
+        <div id="guideTry"><small>Try this today</small><p id="guideAction"></p></div>
+      </div>
+      <div class="leafActions"><button id="keepAction" aria-pressed="false">Save this practice</button>
+        <button id="personalise" class="textAction">Ask Tara about this</button></div>
+      <small id="keepNotice" role="status"></small>
+    </article>
+  </div>
+</section>
+        <section id="firstRead">
+  <div class="folio bookroom">
+    <div class="studyArt" aria-hidden="true">
+      <img src="assets/ashoka.jpg" alt="" loading="lazy">
+      <img src="assets/storm.jpg" alt="" loading="lazy">
+      <img src="assets/deer.jpg" alt="" loading="lazy">
+      <img src="assets/garden.jpg" alt="" loading="lazy">
+    </div>
+    <div class="shelfText">
+      <h2>I’ve always <em>wondered</em></h2>
+      <div class="studyLinks">
+        <button data-reading="diya"><small>Rigveda</small>Why do we light a diya?</button>
+        <button data-reading="omrepeat"><small>Yoga Sutras</small>What should I pay attention to as I chant Om?</button>
+        <button data-reading="choice"><small>Katha Upanishad</small>What if I want something that’s bad for me?</button>
+        <button data-reading="g17"><small>Bhagavad Gita</small>Do I have to say the whole truth if it hurts?</button>
+      </div>
+      <a href="#learn">Explore all learning paths</a>
+    </div>
+  </div>
+</section>
+<section id="invitation">
+  <div class="folio listeningRoom">
+    <h2>What’s on <em>your mind?</em></h2>
+    <form id="lastQuestion">
+      <textarea rows="2" maxlength="400" aria-label="Start a conversation with Tara" placeholder="Ask in Hindi, English or Hinglish"></textarea>
+      <button id="startHere" type="submit">Talk with Tara</button>
+    </form>
+    <a href="#explore">Browse the library</a>
+  </div>
+</section>
+      </div>
+
+
+      </section>
+      <section id="saved" class="wrap" aria-labelledby="savedTitle">
+        <h1 id="savedTitle">Saved</h1>
+        <div class="savedTools"><p id="savedScope"></p>
+        <label id="savedSearch" hidden><i data-i="Search"></i><input type="search" id="savedQuery" aria-label="Search saved items" placeholder="Search saved items"></label></div>
+        <p id="savedNone" role="status" hidden>No saved items match. <button id="savedReset">Clear search</button></p>
+        <div id="shelfRows"></div>
+      </section>
+      <section id="today" class="wrap" aria-labelledby="todayGreeting">
+        <div class="dayOpening">
+          <h1 id="todayGreeting">Namaste</h1>
+          <a href="#explore"><i data-i="Search"></i> Search library</a>
+        </div>
+        <div class="dayFeatures">
+          <div class="dayTara">
+            <button id="dayFlower" aria-label="Open Tara"></button>
+            <div class="dayIntro"><small>Tara · AI companion</small>
+            <h2>Let’s talk</h2>
+            <p id="dayTopic">A conversation or a guided pause.</p>
+            <div class="dayButtons"><button id="dayChat">Chat</button><button id="dayCall"><i data-i="AudioLines"></i> Start call</button></div></div>
+          </div>
+          <button id="dayAudio"></button>
+        </div>
+        <div class="quickPractice" aria-label="Daily practices">
+          <button id="dayOm"><span lang="sa">ॐ</span><strong>Chant Om</strong><small>Three rounds</small></button>
+          <button id="dayBreathe"><span><i data-i="Wind"></i></span><strong>Breathe</strong><small>One quiet minute</small></button>
+          <button id="dayChants"><span><i data-i="AudioLines"></i></span><strong>Chants</strong><small>Mantras and hymns</small></button>
+        </div>
+        <div class="dayLists">
+          <div><div class="dayHeading"><h2>For you</h2><a href="#learn">Learning paths</a></div><div id="dayPicks"></div></div>
+          <div><div class="dayHeading"><h2 id="shelfHeading">Saved teachings</h2><a id="dayShelf" href="#saved">View all</a></div><div id="dayBookmarks"></div></div>
+        </div>
+      </section>
+      <section class="wrap" id="explore" aria-labelledby="discoverTitle">
+
+        <div class="discoverTop"><img id="shelfPainting" alt="" src="assets/forest.jpg" loading="lazy">
+          <h2 id="discoverTitle">The reading room</h2>
+          <label><i data-i="Search"></i><input type="search" id="discoverQuery" aria-label="Search teachings, verses and chapters" placeholder="Search a feeling, text or verse"></label>
+        </div>
+        <div class="shelfBar"><div id="subjects" aria-label="Filter the library"></div></div>
+        <div id="resultHint" role="status">Opening the library…</div>
+        <div id="learningResults"></div>
+        <button class="link" id="moreMatches" hidden>Show more</button>
+        <div class="editionLinks"><button id="openBook">Bhagavad Gita <small></small></button><a href="#wisdom">Read by topic</a></div>
+      </section>
+      <section id="learn" class="wrap" aria-labelledby="learnTitle">
+        <div class="learnTop"><h2 id="learnTitle">Learning paths</h2><button type="button" id="pathLanguage" lang="hi" disabled>हिन्दी</button></div>
+        <div class="pathWorkspace">
+          <div id="courseList"><p>Opening readings…</p></div>
+          <article id="pathDetail" aria-labelledby="pathName"></article>
+        </div>
+      </section>
+      <section id="wisdom" class="wrap section">
+        <div>
+          <div class="eyebrow"><span></span>The Bhagavad Gita</div>
+          <h2>A verse for your day</h2>
+          <p>Choose what feels familiar.</p>
+          <div id="concerns">
+            <button aria-pressed="true">I can’t stop checking for a reply.</button>
+            <button aria-pressed="false">What if all my work comes to nothing?</button>
+            <button aria-pressed="false">I need to say something difficult.</button>
+            <button aria-pressed="false">I keep comparing myself to others.</button>
+          </div>
+        </div>
+        <article id="leaf" aria-live="polite">
+          <div id="pageText">
+            <small id="ref"></small>
+            <p lang="sa" id="shloka"></p>
+            <p id="meaning"></p>
+            <details id="original"><summary>Read the English translation</summary><p></p><small>Annie Besant (1922)</small></details>
+          </div>
+          <div class="leafActions">
+          <button id="applyVerse" class="dark"><i data-i="Wind"></i> Try it for a minute</button>
+          <button id="discuss" class="link">Ask Tara <i data-i="ArrowUpRight"></i></button></div>
+        </article>
+        <button id="readGita" class="link"><i data-i="BookOpen"></i> Read all 18 chapters <i data-i="ArrowRight"></i></button>
+      </section>
+      <section class="wrap section" id="practice">
+        <div>
+          <div class="eyebrow"><span></span>Guided practice</div>
+          <h2>Breathing and stillness</h2>
+          <p>Let the lotus open as you breathe in and close as you breathe out. Keep your breath comfortable, or simply watch.</p>
+          <div class="rhythms">
+            <button data-mode="0"><i data-i="Wind"></i>Quiet minute <small>1 min</small></button>
+            <button data-mode="1"><i data-i="Wind"></i>Gentle breathing <small>2 min</small></button>
+            <button data-mode="2"><i data-i="Moon"></i>Stillness <small>3 min</small></button>
+          </div>
+          <div class="actions"><button class="hear" data-story><span><i data-i="Play"></i></span>Story time with Siya</button></div>
+        </div>
+          <div class="stage">
+            <div class="phone" id="phone">
+              <div class="screen">
+                <div class="top">
+                  <button id="reset" aria-label="Restart session">
+                    <i data-i="RotateCcw"></i></button
+                  ><span id="session">Quiet minute</span
+                  ><button aria-label="Turn on ambient music" data-music>
+                    <i data-i="VolumeX"></i>
+                  </button>
+                </div>
+                <div class="breath">
+                  <div id="stars"></div>
+                  <div class="sphere">
+                    <div class="halo"></div>
+                    <div id="flower"></div>
+                  </div>
+                  <div id="instruction">Breathe in</div>
+                  <div id="counter">4 seconds</div>
+                </div>
+                <div class="player">
+                  <div class="progress">
+                    <span id="elapsed">0:00</span
+                    ><progress aria-label="Practice time" max="60" value="0"></progress
+                    ><span id="duration">1:00</span>
+                  </div>
+                  <div class="buttons">
+                    <button id="previous" aria-label="Previous practice">
+                      <i data-i="SkipBack"></i></button
+                    ><button id="toggle" aria-label="Start breathing">
+                      <i data-i="Play"></i></button
+                    ><button id="next" aria-label="Next practice">
+                      <i data-i="SkipForward"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </section>
+      <section id="tara">
+        <div class="wrap section guide">
+          <div>
+            <div class="eyebrow"><span></span> Ask Tara</div>
+            <h2>Stories for difficult moments</h2>
+            <p>
+              Two brothers want to honour the same father. Bharata asks Rama to come home. Rama believes he must stay away.
+            </p>
+            <button id="liveTalk" class="invite">
+              Talk to Tara
+            </button>
+            <div id="feelings">
+              <button aria-pressed="true">
+                I disagree with someone I love.</button
+              ><button aria-pressed="false">
+                I’m caught between two duties.</button
+              ><button aria-pressed="false">
+                I keep questioning what I believe.
+              </button>
+            </div>
+            <form id="finder" role="search">
+              <label for="sceneQuery">Search scenes in Hindi or English</label>
+              <div>
+                <input
+                  type="search"
+                  id="sceneQuery"
+                  required
+                  maxlength="100"
+                  placeholder="Rama and the bow"
+                  autocomplete="off"
+                /><button aria-label="Find scenes">
+                  <i data-i="Search"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+          <article aria-live="polite">
+            <div class="guideHead">
+              <div id="orb"></div>
+              <strong>Tara</strong>
+            </div>
+            <div id="found" hidden></div>
+            <div id="insight"><div id="storyWindow"><img src="assets/deer.jpg" loading="lazy" alt=""></div>
+              <p id="thought"></p>
+              <small id="citation"></small
+              ><button id="connection">
+                Hear this scene
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="library">
+        <div class="wrap section">
+          <div class="eyebrow"><span></span> Narrated in Hindi by Siya</div>
+          <h2>Ramayana</h2>
+          <p>
+            Listen with the Hindi text, then turn to the Sanskrit or explore the scene in English.
+          </p>
+          <div class="stats">
+            <strong>176 <small>chapters</small></strong
+            ><strong>25h 34m <small>of narration</small></strong
+            ><strong>880 <small>questions</small></strong>
+          </div>
+          <div id="resume"></div>
+          <div class="editions" aria-label="Featured chapters">
+            <button data-feature="1"><img loading="lazy" src="assets/forest.jpg" alt="">
+              <small>Bala Kanda 1</small><b>Valmiki’s question</b>
+              <span lang="hi">नारद की रामकथा</span><span class="playline"><i data-i="Play"></i> 21 min</span>
+            </button>
+            <button data-feature="66"><img loading="lazy" src="assets/hermitage.jpg" alt="">
+              <small>Bala Kanda 66</small><b>Rama and the bow</b>
+              <span lang="hi">राम और शिवधनुष</span><span class="playline"><i data-i="Play"></i> 10 min</span>
+            </button>
+            <button data-feature="175"><img loading="lazy" src="assets/deer.jpg" alt="">
+              <small>Ayodhya Kanda 99</small><b>A father’s promise</b>
+              <span lang="hi">राजछत्र और पेड़ों की छाया</span><span class="playline"><i data-i="Play"></i> 5 min</span>
+            </button>
+          </div>
+          <div class="tools">
+            <div class="tabs" id="books">
+              <button aria-pressed="true" data-book="ayodhya">
+                Ayodhya Kanda</button
+              ><button aria-pressed="false" data-book="bala">Bala Kanda</button
+              ><button aria-pressed="false" data-book="saved">Saved</button>
+            </div>
+            <label
+              ><i data-i="Search"></i
+              ><input
+                type="search"
+                id="search"
+                placeholder="Name, theme or chapter"
+                aria-label="Search chapters"
+            /></label>
+          </div>
+          <div id="matches" role="status"></div>
+          <div id="list" aria-live="polite">Loading chapters…</div>
+          <div class="pagination">
+            <button aria-label="Previous page" id="back">
+              <i data-i="ArrowLeft"></i></button
+            ><span id="pages"></span
+            ><button aria-label="Next page" id="forward">
+              <i data-i="ArrowRight"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="about">
+        <div>
+          <div class="eyebrow"><span></span>About Project X</div>
+          <h2>How the readings work</h2>
+        </div>
+        <div>
+          <p>
+            Our short readings connect everyday questions with Vedic hymns, the Upanishads, the Yoga Sutras and stories from the epics. Each includes its source and a reflection in English and Hindi.</p><p>The Gita reader pairs the Sanskrit with Annie Besant’s English translation. The exercises are our suggestions for using the verses in daily life.
+          </p>
+          <p>
+            Siya narrates our Hindi retelling of the Ramayana. Where available, the Sanskrit tab shows the passage behind the scene.
+          </p>
+          <button class="link" id="details">
+            How we built it <i data-i="ArrowUpRight"></i>
+          </button>
+        </div>
+      </section>
+      <footer class="wrap">
+        <a class="brand" href="#home"
+          ><svg class="mark" aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M3 22a17 17 0 0 1 34 0Z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M4 27q8 -3 16 0t16 0M10 33q5 -2 10 0t10 0"/></svg>Project X</a
+        ><a class="appOnly" href="#about">About the readings</a><a class="appOnly" href="#home">Back to website</a><a href="listen/" target="_blank" rel="noopener">Offline reader</a
+        ><button id="sources">Sources & credits</button>
+      </footer>
+    </main>
+    <dialog id="reflection" aria-labelledby="minuteTitle">
+      <div class="minuteFrame">
+        <div class="minuteBar">
+          <span id="minuteRef"></span>
+          <button id="minuteLang" lang="hi">हिन्दी</button>
+          <button id="minuteClose" aria-label="Close reflection"><i data-i="X"></i></button>
+        </div>
+        <div class="minuteBody">
+          <div class="minuteDial">
+            <svg aria-hidden="true" viewBox="0 0 204 204"><circle cx="102" cy="102" r="99"/><circle id="arc" cx="102" cy="102" r="99" pathLength="60" stroke-dasharray="60" stroke-dashoffset="60"/></svg>
+            <div id="minuteFlower"></div>
+          </div>
+          <div class="minuteCopy">
+            <small id="minuteStep"></small>
+            <div id="minuteWords" aria-live="polite" aria-atomic="true">
+              <h2 id="minuteTitle"></h2><p id="minutePrompt"></p>
+            </div>
+            <div id="minuteControls">
+              <button id="minutePlay"></button><time id="minuteTime"></time>
+              <button id="minuteSkip"></button>
+            </div>
+            <div id="minuteEnd" hidden>
+              <label for="minuteNote" id="minuteLabel"></label>
+              <textarea id="minuteNote" rows="2" maxlength="180" autocomplete="off"></textarea>
+              <small id="minutePrivacy"></small>
+              <div><button id="minuteTalk"></button><button id="minuteDone"></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="practiceBreak" aria-label="Practice with Tara">
+      <button id="returnChat">Return to Tara</button>
+    </dialog>
+    <dialog id="sheet">
+      <div class="panel">
+        <button class="close" aria-label="Close"><i data-i="X"></i></button>
+        <div id="readSize" role="group" aria-label="Reading size" hidden><button id="readLess" aria-label="Decrease reading size">A−</button><output id="readScale"></output><button id="readMore" aria-label="Increase reading size">A+</button></div><div id="content"></div>
+      </div>
+    </dialog>
+    <dialog id="storyBreak" aria-labelledby="storyTitle">
+      <header><button id="returnStory" aria-label="Back to Tara"><i data-i="ChevronLeft"></i>Tara</button>
+        <h2 id="storyTitle">Ramayana</h2><button id="storyClose" aria-label="Close stories"><i data-i="X"></i></button>
+      </header>
+      <div class="storyGrid">
+        <aside>
+          <label><i data-i="Search"></i><input type="search" id="storyFind" aria-label="Search Ramayana chapters" placeholder="Name or chapter" maxlength="100"></label>
+          <div id="storyResults"></div>
+        </aside>
+        <article id="storyReader"></article>
+      </div>
+    </dialog>
+    <dialog id="talk" class="tara" aria-labelledby="talkTitle">
+      <div class="sky" aria-hidden="true"><div class="air"></div></div>
+      <div class="space">
+        <header class="bar">
+          <strong id="talkTitle">Tara</strong
+          ><button id="taraStories" title="Listen to the Ramayana" aria-label="Listen to the Ramayana"><i data-i="Headphones"></i><span>Stories</span></button
+          ><button id="clearChat" aria-label="Clear chat" title="Clear chat">
+            <i data-i="RotateCcw"></i></button
+          ><button id="closeTalk" aria-label="Close Tara">
+            <i data-i="X"></i>
+          </button>
+        </header>
+        <div id="messages" role="log" aria-live="polite"></div>
+        <div id="liveState" role="status"></div>
+        <div class="foot">
+          <button
+            type="button"
+            id="jumpLatest"
+            aria-label="Jump to latest message"
+            title="Jump to latest message"
+            hidden
+          >
+            <i data-i="ArrowRight"></i>
+          </button>
+          <form id="compose">
+            <textarea
+              id="ask"
+              rows="1"
+              maxlength="400"
+              aria-label="Message Tara"
+              autocomplete="off"
+              required
+              placeholder="Message Tara…"
+            ></textarea
+            ><button id="send" aria-label="Send message">
+              <i data-i="ArrowRight"></i>
+            </button>
+          </form>
+          <div class="callRow">
+            <select id="speaker" aria-label="Tara voice">
+              <option value="0">Neerja M</option>
+              <option value="1">Kanika</option>
+              <option value="2">Zara</option></select
+            ><button id="call">Start call</button>
+          </div>
+          <small
+            >Tara is AI. Closing clears this chat. Please leave out private details. Calls last up to six turns.</small
+          >
+        </div>
+      </div>
+    </dialog>
+    <audio id="ambient" preload="none" loop src="assets/still.wav"></audio>
+    <div role="status" id="notice"></div>
+    <div hidden role="alert" id="startupRecovery" style="position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:99999;width:min(90vw,420px);background:#382e45;color:white;padding:16px;border-radius:18px;font:16px/1.6 system-ui;box-sizing:border-box">
+      Project X couldn’t finish loading. Check your connection and try again.
+      <button style="display:block;margin-top:10px;background:#fff4e1;color:#382e45;padding:12px 18px;border-radius:28px;border:none;cursor:pointer">Reload</button>
+    </div>
+    <script id="projectEntry" type="module" src="app.js?v=44f334580102"></script>
+  </body>
+</html>
