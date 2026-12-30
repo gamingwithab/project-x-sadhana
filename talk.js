@@ -82,6 +82,7 @@ function rememberLimit(kind,delay){
 function refreshLimits(){
   clearTimeout(wakeup);
   if(!dialog.open||op)return;
+  if (pilotClosed()) return showLibraryOptions();
   const now=Date.now(),answer=cooldowns.answer>now,voice=cooldowns.voice>now;
   send.disabled=answer;
   call.disabled=answer||voice;
@@ -173,8 +174,10 @@ async function guestHandshake(current){
     }
   }
 }
+const pilotEnds = Date.UTC(2027, 0, 4, 4, 40);
+const pilotClosed = () => Date.now() >= pilotEnds;
 async function login(s) {
-  if (Date.now() >= Date.UTC(2027, 0, 4, 4, 40)) throw Error("closed");
+  if (pilotClosed()) throw Error("closed");
   if (token) return;
   const member=accountToken();
   if(member){token=member;return}
@@ -637,6 +640,7 @@ async function reply(q, s, spoken, prepared, draft) {
 
 $("#compose").onsubmit = async (e) => {
   e.preventDefault();
+  if (pilotClosed() && !op) return showLibraryOptions();
   const q = input.value.trim();
   if (!q || op || cooldowns.answer>Date.now()) return;
   const s = (op = new AbortController()).signal;
@@ -771,6 +775,7 @@ function interruptCall(active, reason) {
 }
 call.onclick = async () => {
   if (op) return stop(session ? "Call ended" : "Cancelled");
+  if(pilotClosed())return showLibraryOptions();
   if(Math.max(cooldowns.answer,cooldowns.voice)>Date.now())return refreshLimits();
   const active = (session = {}),
     s = (op = new AbortController()).signal;
@@ -864,6 +869,7 @@ function clear() {
   fitDraft();
   delete dialog.dataset.mood;
   log.replaceChildren();
+  dialog.classList.remove("libraryOnly");
 }
 $("#clearChat").onclick = () => {
   clear();
@@ -876,6 +882,27 @@ document.addEventListener("visibilitychange", () => {
     stop("Call paused. Start again when you’re ready.");
 });
 window.addEventListener("pagehide", clear);
+function showLibraryOptions() {
+  if (dialog.classList.contains("libraryOnly")) return;
+  dialog.classList.add("libraryOnly");
+  state.textContent = "";
+  send.disabled = call.disabled = speaker.disabled = input.disabled = true;
+  const intro = log.querySelector(".welcome");
+  if (intro) {
+    intro.querySelector("p").textContent = "Live conversations have ended for this pilot. You can still read and listen here.";
+  } else {
+    message("Live conversations have ended for this pilot. You can still read and listen here.");
+  }
+  const options = document.createElement("div");
+  options.className = "starters";
+  action(options, "Read a verse and its meaning", () => dialog.dispatchEvent(new Event("readingbreak")));
+  action(options, "Listen to a story in Hindi", () => listenInChat());
+  if (intro) intro.querySelector(".starters").replaceWith(options);
+  else {
+    log.lastElementChild.append(options);
+    log.scrollTop = log.scrollHeight;
+  }
+}
 export function openTalk(start) {
   if (!log.children.length) {
     dialog.classList.add("intro");
@@ -906,12 +933,12 @@ export function openTalk(start) {
     m.append(starters);
   }
   if (!dialog.open) {
-    restoreVoice();
+    if (!pilotClosed()) restoreVoice();
     const pos = start || $("#liveTalk .petal").getBoundingClientRect();
     dialog.showModal();
     openBloom(dialog, $("#liveBloom"), pos);
-    if(!navigator.connection?.saveData)loadSDK().catch(()=>{});
-    try{if(sessionStorage.getItem(voiceKey()))void loadVoices()}catch{}
+    if(!pilotClosed() && !navigator.connection?.saveData)loadSDK().catch(()=>{});
+    try{if(!pilotClosed() && sessionStorage.getItem(voiceKey()))void loadVoices()}catch{}
   }
   refreshLimits();
 }

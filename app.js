@@ -1389,7 +1389,7 @@ window.addEventListener("hashchange", () => {
 });
 visitScene();
 
-import { openTalk } from "./talk.js?v=7bb378299519";
+import { openTalk } from "./talk.js?v=e334e2d5cb49";
 $("#liveTalk").onclick = () => {
   stop();
   ambient.pause();
@@ -1522,6 +1522,7 @@ $("#liveTalk").onclick = () => {
       passage.scrollTop=0;syncText();
     };
     lang.onchange();
+    $("#sDiscuss").hidden=$("#talk").classList.contains("libraryOnly");
     $("#sDiscuss").onclick=()=>{
       pause();
       const prompt=sceneQuestion(c,scene,language);
@@ -2983,6 +2984,7 @@ $("#tried").onclick=()=>{
   fillQuestion("I saved this practice inspired by "+item.ref+". “"+item.action+"” Can you help me reflect on what happened?");
 };
 function fillQuestion(prompt){
+  if($("#talk").classList.contains("libraryOnly"))return;
   const ask=$("#ask");ask.value=prompt;ask.dispatchEvent(new Event("input"));ask.focus({preventScroll:true});
 }
 $("#personalise").onclick=()=>{
@@ -2994,7 +2996,7 @@ $("#lastQuestion").onsubmit=e=>{
   e.preventDefault();
   const draft=$("#lastQuestion textarea");
   startFrom($("#startHere"));
-  if(draft.value.trim()){fillQuestion(draft.value.trim());draft.value=""}
+  if(draft.value.trim()&&!$("#talk").classList.contains("libraryOnly")){fillQuestion(draft.value.trim());draft.value=""}
 };
 
 

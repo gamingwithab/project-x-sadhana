@@ -4333,3 +4333,7 @@ body.inApp #desk{background:#fffaf5ba;color:#30293f;border-bottom:1px solid #533
     transform:rotate(90deg);
   }
 }
+
+/* After the hosted pilot, keep both local readers available. */
+#talk.libraryOnly :is(.foot, #liveState, #clearChat, .callRow) {display:none}
+#talk.libraryOnly .starters button {min-height:48px}
