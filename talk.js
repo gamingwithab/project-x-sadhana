@@ -595,7 +595,10 @@ async function reply(q, s, spoken, prepared, draft) {
       node.buffer = buf;
       node.connect(ctx.destination);
       if (!when) status("Tara is speaking");
-      when = Math.max(when, ctx.currentTime + (when ? 0.012 : 0.045));
+      // Two render quanta plus a small scheduling margin for the first
+      // packet. Never move or trim audio that is already scheduled.
+      const lead = when ? 0.012 : Math.min(0.045, Math.max(0.018, 256 / ctx.sampleRate + 0.01));
+      when = Math.max(when, ctx.currentTime + lead);
       node.start(when);
       when += buf.duration;
     };
@@ -814,19 +817,25 @@ call.onclick = async () => {
       autoSubscribe: false,
     });
     s.throwIfAborted();
-    await room.localParticipant.publishTrack(track);
+    // The server counts 20 ms frames to distinguish a breath from a finished
+    // sentence. Keep silence packets flowing while listening. We still mute
+    // explicitly for playback, and stop the microphone when the call ends.
+    await room.localParticipant.publishTrack(track, { dtx: false });
     s.throwIfAborted();
     try{watchMic(track.mediaStreamTrack,s)}catch{}
     for (let n = 0; n < 6; n++) {
       s.throwIfAborted();
-      await track.unmute();
-      s.throwIfAborted();
-      track.mediaStreamTrack.enabled=true;
-      status("Listening…");
       const prepare = turn(true, /[ऀ-ॿ]/.test(history.at(-2) || ""));
-      const { query, draft } = await (
-        await request("listen", { id: active.id, prepare, rich: false }, s)
-      ).json();
+      // Start opening the server listener before unmuting, so the first
+      // syllable need not wait for a second network round trip.
+      const [{ query, draft }] = await Promise.all([
+        request("listen", { id: active.id, prepare, rich: false }, s).then(r => r.json()),
+        track.unmute().then(() => {
+          s.throwIfAborted();
+          track.mediaStreamTrack.enabled=true;
+          status("Listening…");
+        }),
+      ]);
       s.throwIfAborted();
       if (!query?.trim()) throw Error("quiet");
       // Mute the hardware immediately, overlap signaling with the model request.

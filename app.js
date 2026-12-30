@@ -1389,7 +1389,7 @@ window.addEventListener("hashchange", () => {
 });
 visitScene();
 
-import { openTalk } from "./talk.js?v=e334e2d5cb49";
+import { openTalk } from "./talk.js?v=39cee1d86da3";
 $("#liveTalk").onclick = () => {
   stop();
   ambient.pause();
