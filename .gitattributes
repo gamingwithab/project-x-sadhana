@@ -1,0 +1,4 @@
+# Preserve exact bytes for browser cache fingerprints across operating systems.
+/*.js -text
+/*.css -text
+/scene-cues.json -text

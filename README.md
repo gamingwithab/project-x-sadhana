@@ -30,11 +30,10 @@ This repository contains the web client, content and reader. The original develo
 
 ## Verify
 
-Run these from the repository root with Python and Node 22 or later.
+Run the same offline checks as GitHub Actions from the repository root with Python and Node 22 or later.
 
 ```sh
-python -m unittest discover -s tests -v
-node --test tests/lines.test.js
+python verify.py
 ```
 
 Tests check the media index, verse fields, invalid download paths and synchronized reading. They make no paid requests. In a separate 25-turn pilot test with prerecorded input, median time to scheduled speech was 3.64 seconds. One family question received an unhelpful fallback. Voice is experimental.

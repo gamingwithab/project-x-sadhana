@@ -27,6 +27,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: python3 -m unittest discover -s tests -v
-      - run: node --test tests/lines.test.js
-      - run: for file in *.js; do node --check "$file" || exit 1; done
+      - run: python3 verify.py
