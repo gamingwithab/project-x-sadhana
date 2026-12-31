@@ -1,8 +1,8 @@
 import { openBloom } from "./bloom.js?v=0e1335bc58dc";
 const $ = (s) => document.querySelector(s);
+let input = $("#ask");
 const dialog = $("#talk"),
   log = $("#messages"),
-  input = $("#ask"),
   call = $("#call"),
   state = $("#liveState"),
   send = $("#send"),
@@ -287,13 +287,25 @@ function beginConversation() {
     );
 }
 wide.addEventListener("change", layout);
-input.addEventListener("input", fitDraft);
-input.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.isComposing && (!wide.matches || !e.shiftKey)) {
-    e.preventDefault();
-    if (!op) $("#compose").requestSubmit();
-  }
-});
+function bindComposer() {
+  input.addEventListener("input", fitDraft);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing && (!wide.matches || !e.shiftKey)) {
+      e.preventDefault();
+      if (!op) $("#compose").requestSubmit();
+    }
+  });
+}
+bindComposer();
+function resetComposer() {
+  // Clearing .value alone can leave a prior session in Chrome's redo stack.
+  const previous = input;
+  previous.value = "";
+  input = previous.cloneNode(false);
+  previous.replaceWith(input);
+  bindComposer();
+  fitDraft();
+}
 log.addEventListener("scroll", updateJump, { passive: true });
 log.addEventListener("toggle", updateJump, true);
 new ResizeObserver(updateJump).observe(log);
@@ -874,8 +886,7 @@ function clear() {
     request("logout", {}, AbortSignal.timeout(4000), old).catch(() => {});
   history = [];
   pin = firstSource = previousPick = undefined;
-  input.value = "";
-  fitDraft();
+  resetComposer();
   delete dialog.dataset.mood;
   log.replaceChildren();
   dialog.classList.remove("libraryOnly");
